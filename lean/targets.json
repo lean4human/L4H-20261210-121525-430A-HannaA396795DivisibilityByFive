@@ -24,6 +24,30 @@
           "value": "该猜想确定了生成函数的逐系数模 $5$ 约化。其在 $(\\mathbb Z/5\\mathbb Z)[[x]]$ 中的约化恰为 $x$。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero and degree one are fixed at zero and one. The divisibility condition begins at degree two and has no upper bound.",
+        "correspondence": {
+          "conclusion": "Every natural degree strictly greater than one has an integer coefficient divisible by five, equivalently with residue zero modulo five.",
+          "correspondence": "Lean substitution encodes the two iterates and integer divisibility encodes the congruence. The pinned generating_unique identifies any normalized solution with the designated series.",
+          "definitions": "A is an integer formal power series, a(n) is its coefficient of x^n, and the two left factors are its second and third composition iterates.",
+          "hypotheses": "The series has zero constant and unit linear coefficients. The product of the two iterates equals x squared plus 25 times x cubed as in FORMULA (1).",
+          "reviewer": "site-review-ujmmGXhDFMlzBMO408-_mwWDimN17Yy2K0L506yqnWU",
+          "scope": "The target covers the sole A396795 conjecture. Its other formulas are identities and expansions. A396793 and A396794 are separately stated conjectures with different equations.",
+          "source_statement": "The sole COMMENTS conjecture in Paul D. Hanna’s OEIS A396795 demands residue zero modulo five at every n greater than one. Its generating series is specified in FORMULA and EXAMPLE."
+        },
+        "dependencies": "The target uses Mathlib power series substitution. The separate proof uses the pinned TrureTuring declarations a, generating_unique and hanna_conjecture.",
+        "domains": "The coefficients and divisibility relation are over the integers. Formal power series degrees are natural numbers, covering every integer admitted by n > 1.",
+        "evidence": {
+          "audit_sha256": "7f52b42728fe14f96d2db5924fd1999064090840d4590974547b561744e3ca7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1679a54f087fba24db59aee48f635cba4224415533ec377cbe6c3ef50c9d6ab"
+        },
+        "nonvacuity": "TrureTuring’s pinned generating_equation supplies a witness of the defining identity and both normalizations. Generating_unique equates all qualifying series to that witness.",
+        "preparer": "site-publication-b34def618f42a6ed2d5b6332ab639f9286ea2fcc",
+        "reviewer": "site-review-ujmmGXhDFMlzBMO408-_mwWDimN17Yy2K0L506yqnWU",
+        "source_sha256": "0c198b67c86a2c120dc0685fdc0f926a175fe757ee9cc8135b0ac0113a439c4e",
+        "target_digest": "61809435b571ceecbccaac97c093e38656b8644e10d0208eb7edb8b08a0df0ef"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b34def618f42a6ed2d5b6332ab639f9286ea2fcc",
         "sha256": "0c198b67c86a2c120dc0685fdc0f926a175fe757ee9cc8135b0ac0113a439c4e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "61809435b571ceecbccaac97c093e38656b8644e10d0208eb7edb8b08a0df0ef"
     }
   }
