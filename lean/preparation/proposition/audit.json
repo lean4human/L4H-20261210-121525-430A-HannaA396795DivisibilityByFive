@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source series omits degree zero. Its linear coefficient is normalized separately and the conjecture starts at degree two.",
+      "clause": "series",
+      "conclusion": "The subsequent divisibility conclusion concerns the coefficients of the universally introduced A at every degree strictly greater than one.",
+      "definitions": "The expansion identifies a(n) as the coefficient of x to the nth power. The type PowerSeries ℤ fixes the formal setting and the coefficient ring.",
+      "dependencies": "Mathlib supplies the type of formal power series and its coefficient operations. The separate proof uses generating_unique to identify the series.",
+      "hypotheses": "Starting the summation at one fixes the constant term at zero. The normalized linear coefficient and identity apply to the same series.",
+      "nonvacuity": "The pinned generating_equation theorem exhibits a series over the integers with the required normalization and matching composition identity.",
+      "quantifiers": "The outer universal ranges over every integer formal series satisfying the remaining displayed conditions.",
+      "scope_and_credit": "Hanna’s A396795 FORMULA records the ordinary generating series. The posted TrureTuring proof supplies its normalized-series identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient equals zero and the degree-one coefficient equals one. Neither degree is tested by the conjecture.",
+      "clause": "normalization",
+      "conclusion": "These two equalities select the normalized series in the antecedent of the universal divisibility claim.",
+      "definitions": "In the formal setting A(0) is the constant coefficient. The notation a(1) reads the coefficient of x.",
+      "dependencies": "The zero constant term supports formal substitution. The pinned generating_unique consumes both normalization facts along with the same product equation.",
+      "hypotheses": "Lean spells out the zero constant coefficient from the degree-one start and the unit linear coefficient from EXAMPLE beginning with x.",
+      "nonvacuity": "The pinned generating_equation has conjuncts for both initial coefficients of its witness together with the product equation.",
+      "quantifiers": "The two initial coefficient restrictions apply to the same universally quantified A, before the separate quantifier over n.",
+      "scope_and_credit": "The normalizations come from Hanna’s FORMULA and EXAMPLE. TrureTuring provides the existence and uniqueness facts used in the solution citation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both normalized iterates start in degree one. The right side specifies coefficient one at degree two and coefficient 25 at degree three.",
+      "clause": "iterate-product",
+      "conclusion": "This identity is a hypothesis on A for the universal coefficient claim that follows it in Lean.",
+      "definitions": "A.subst A is the double composition. Substituting A into it gives the triple composition. The product multiplies those two series.",
+      "dependencies": "Mathlib equips the target with formal substitution. The proof unfolds the pinned iterate and uses X_subst to align the identical product.",
+      "hypotheses": "The right side is the degree-two monomial plus 25 times the degree-three monomial, using PowerSeries.C to embed the integer 25.",
+      "nonvacuity": "The pinned generating_equation proves the same second-by-third iterate product for a series with both required initial coefficients.",
+      "quantifiers": "The identity is required of each qualifying A as a whole formal series equality before any choice of coefficient index.",
+      "scope_and_credit": "Hanna’s A396795 NAME and FORMULA (1) determine this equation. Its two related OEIS entries each have a different product equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two is included and the interval has no upper endpoint. The zero and unit initial coefficients at degrees zero and one lie outside the claim.",
+      "clause": "divisibility",
+      "conclusion": "The divisor five is on the left of the divisibility relation. The proof declaration establishes wishpool_target_prop in the positive direction.",
+      "definitions": "An integer is zero modulo five exactly when five divides it. PowerSeries.coeff n A denotes the integer coefficient a(n).",
+      "dependencies": "The proof identifies the arbitrary A using generating_unique and applies hanna_conjecture n hn to a n, the coefficient of generatingSeries.",
+      "hypotheses": "The conclusion uses the normalized integer series with the defining product equation. The only restriction on the degree itself is 1 < n.",
+      "nonvacuity": "There are qualifying indices starting at two, and generating_equation provides a witness for the series assumptions in the implication.",
+      "quantifiers": "Every integer n strictly above one corresponds to a natural degree strictly above one in Lean. There is no finite index cutoff.",
+      "scope_and_credit": "Hanna posed the sole A396795 COMMENTS conjecture. At the pinned commit, TrureTuring proves the full range and provides the bridge to an arbitrary normalized A.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1679a54f087fba24db59aee48f635cba4224415533ec377cbe6c3ef50c9d6ab",
+  "repository": "lean4human/L4H-20261210-121525-430A-HannaA396795DivisibilityByFive",
+  "reviewer_operation": "site-review-ujmmGXhDFMlzBMO408-_mwWDimN17Yy2K0L506yqnWU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four anchored clauses cover the integer coefficient series, the zero constant and unit linear coefficients, the exact product of the second and third composition iterates and divisibility by five at every n greater than one. Together they account for the entire A396795 COMMENTS conjecture and the defining data from NAME, FORMULA (1), OFFSET and EXAMPLE. The pinned existence and uniqueness statements bridge the designated series and the universal Lean formulation. A396793 and A396794 are distinct cross-referenced conjectures.",
+  "source_digest": "0c198b67c86a2c120dc0685fdc0f926a175fe757ee9cc8135b0ac0113a439c4e",
+  "target_id": "proposition"
+}
