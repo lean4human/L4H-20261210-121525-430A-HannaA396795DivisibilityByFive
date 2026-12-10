@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121525-430A-HannaA396795DivisibilityByFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a formal power series with integer coefficients and $a(1)=1$. Suppose that\n\n$$A(A(x))\\,A(A(A(x)))=x^2+25x^3.$$\n\nPaul D. Hanna conjectured that $5\\mid a(n)$ for every integer $n>1$.",
+          "title": "Hanna’s divisibility-by-5 conjecture for OEIS A396795",
+          "value": "The conjecture specifies the entire coefficientwise reduction of the generating series modulo $5$. The reduction is exactly $x$ in $(\\mathbb Z/5\\mathbb Z)[[x]]$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是整数系数形式幂级数，且 $a(1)=1$。假设\n\n$$A(A(x))\\,A(A(A(x)))=x^2+25x^3.$$\n\nPaul D. Hanna 猜想，对每个整数 $n>1$，都有 $5\\mid a(n)$。",
+          "title": "Hanna 的 OEIS A396795 系数被 5 整除猜想",
+          "value": "该猜想确定了生成函数的逐系数模 $5$ 约化。其在 $(\\mathbb Z/5\\mathbb Z)[[x]]$ 中的约化恰为 $x$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A396795, COMMENTS, sole sentence. “Conjecture: a(n) == 0 (mod 5) for n > 1.” The defining identity is in NAME and FORMULA (1). OFFSET is 1,2 and the first series in EXAMPLE begins with x.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring project proves the full conjecture in hanna_conjecture at the cited commit. Its generating_equation and generating_unique identify the sequence in the proof with the normalized integer series of OEIS A396795.",
+        "revision": "b34def618f42a6ed2d5b6332ab639f9286ea2fcc",
+        "sha256": "0c198b67c86a2c120dc0685fdc0f926a175fe757ee9cc8135b0ac0113a439c4e"
+      },
+      "state": "preparing",
+      "target_digest": "61809435b571ceecbccaac97c093e38656b8644e10d0208eb7edb8b08a0df0ef"
+    }
+  }
 }
