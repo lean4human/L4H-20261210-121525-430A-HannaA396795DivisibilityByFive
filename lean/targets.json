@@ -24,6 +24,30 @@
           "value": "该猜想确定了生成函数的逐系数模 $5$ 约化。其在 $(\\mathbb Z/5\\mathbb Z)[[x]]$ 中的约化恰为 $x$。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is fixed by the series expansion and degree one is fixed by its leading term. The divisibility assertion begins at degree two and covers every degree thereafter.",
+        "correspondence": {
+          "conclusion": "Every coefficient of degree strictly greater than one is divisible by five in the integers. The Lean implication has the positive direction of Hanna’s conjecture.",
+          "correspondence": "The universal series formulation identifies the named sequence because the cited uniqueness theorem covers every integral series with these two normalizations and the exact defining identity.",
+          "definitions": "The FORMULA field writes the generating series as the sum of degree-indexed sequence entries beginning at degree one. The NAME field interprets the superscripts on the two factors as composition iterates.",
+          "hypotheses": "The series has integer coefficients, zero constant coefficient and degree one coefficient equal to one. Its second and third composition iterates multiply to the sum of the square and twenty-five times the cube of the formal variable.",
+          "reviewer": "site-review-spEu5z6B4ddafCdbtjYNKwzy9cfbLVvA_Gzy2NuhTuI",
+          "scope": "The target covers the sole conjecture in the entry. The additional displayed identities describe reversion and further iterates. The two explicitly cross-referenced entries state independent conjectures for their own defining products.",
+          "source_statement": "The sole conjecture in the COMMENTS field of OEIS entry A396795 asserts divisibility by five for all indices above one of the sequence defined by the entry."
+        },
+        "dependencies": "The OEIS entry defines the series through formal composition and ordinary multiplication. The Lean target uses Mathlib formal power series. The cited TrureTuring existence, uniqueness and divisibility declarations supply the later proof evidence.",
+        "domains": "The generating series is a formal power series over the integers. Coefficient degrees are natural numbers, so the integer indices strictly above one in the text have the same range.",
+        "evidence": {
+          "audit_sha256": "04d501c26be4e358d756c77b2a8b0eabe93d4f2855f6f6dc88873586590cfd7d",
+          "owner_pull_request": 2,
+          "proposal_sha256": "ebb4a3c67614e45f8d6aeb4cc94e942e2e4580b4924c85c7c9101cc12d6ac094"
+        },
+        "nonvacuity": "The cited generating equation theorem supplies an integral series with both normalization hypotheses and the required iterate product. The equality therefore describes an attained input to the implication.",
+        "preparer": "site-publication-450a33da68480600c4534eb517c41648d068c557",
+        "reviewer": "site-review-spEu5z6B4ddafCdbtjYNKwzy9cfbLVvA_Gzy2NuhTuI",
+        "source_sha256": "243aa0d5b2fece6b369212a5be55d0f3b1bc57623d1ab3b4507289ab9d2c9196",
+        "target_digest": "8f3758dac4d3fec78e21c4ae7883337a44bce0719d1643781fbecda64f399c25"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "450a33da68480600c4534eb517c41648d068c557",
         "sha256": "243aa0d5b2fece6b369212a5be55d0f3b1bc57623d1ab3b4507289ab9d2c9196"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f3758dac4d3fec78e21c4ae7883337a44bce0719d1643781fbecda64f399c25"
     }
   }
