@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source sum begins in degree one. The Lean type includes degree zero and the next hypothesis sets its coefficient to zero.",
+      "clause": "integer-formal-series",
+      "conclusion": "The conclusion quantifies over higher-degree coefficients of the very series bound at the start.",
+      "definitions": "A denotes the series and its degree-indexed coefficients are integers, just as in the source generating series.",
+      "dependencies": "Mathlib supplies the integer power series type and its coefficient operations. The frozen target imports the substitution module.",
+      "hypotheses": "The two normalizations and the iterate-product equality are hypotheses on that same integer series.",
+      "nonvacuity": "The fixed upstream generating equation supplies an integer formal series with the required normalization and product identity.",
+      "quantifiers": "The outer universal binder covers every integer formal power series satisfying the specified conditions.",
+      "scope_and_credit": "The domain belongs to the original OEIS generating-series definition recorded under Paul D. Hanna’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is fixed by normalization and lies outside the degrees addressed by the conjecture.",
+      "clause": "zero-constant-coefficient",
+      "conclusion": "The zero constant coefficient is a premise for the divisibility result at degrees above one.",
+      "definitions": "The constant coefficient is the degree-zero coefficient of the formal power series.",
+      "dependencies": "The zero constant coefficient licenses formal substitution with the same inner series in both successive compositions.",
+      "hypotheses": "The sum starts at degree one, the first example starts with the degree-one term, and Lean requires a zero constant coefficient explicitly.",
+      "nonvacuity": "The fixed upstream generating equation explicitly states that the witness has constant coefficient zero.",
+      "quantifiers": "The degree-zero condition applies to each series bound by the outer universal quantifier.",
+      "scope_and_credit": "The condition follows from the index range of the OEIS generating series and is stated explicitly in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first degree covered by the conclusion is degree two, leaving the prescribed degree-one coefficient outside its scope.",
+      "clause": "unit-linear-coefficient",
+      "conclusion": "The linear normalization accompanies the series hypotheses and the conclusion ranges over degrees above one.",
+      "definitions": "The coefficient indexed by one is the coefficient of the linear monomial of the series.",
+      "dependencies": "This normalization uses the coefficient operation of Mathlib on formal power series over the integers.",
+      "hypotheses": "The first term of the source example is the indeterminate with coefficient one, and Lean fixes this coefficient to one.",
+      "nonvacuity": "The fixed upstream generating equation gives a witness with a degree-one coefficient of one.",
+      "quantifiers": "Every candidate integer series is subject to the same degree-one condition before the conclusion is asserted.",
+      "scope_and_credit": "The leading coefficient is documented by the source example and is part of the normalization of Hanna’s sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero constant coefficient permits the two substitutions. The unit linear coefficients of the factors give the displayed leading degree-two term of the product.",
+      "clause": "defining-iterate-product",
+      "conclusion": "The target assumes precisely the source product identity before claiming divisibility at every degree above one.",
+      "definitions": "The local series A₂ is the second self-composition of A. Substituting A into A₂ gives the third self-composition.",
+      "dependencies": "Mathlib supplies substitution and multiplication. The typed local binding specifies the univariate series receiver for the second substitution.",
+      "hypotheses": "The factors are multiplied in the integer formal power series ring. The right side has coefficients one and twenty-five in degrees two and three.",
+      "nonvacuity": "The upstream generating equation supplies a normalized series obeying this identity for its second and third self-compositions.",
+      "quantifiers": "The displayed identity is a premise for each candidate series with the two prescribed initial coefficients.",
+      "scope_and_credit": "The equality is the defining first formula in Hanna’s entry and is stated there in both nested and iterate notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero and degree one are outside the conclusion, and the degree-two coefficient is covered.",
+      "clause": "higher-coefficient-divisibility",
+      "conclusion": "The conclusion states that five divides every coefficient in a degree greater than one, in the direction of the source conjecture.",
+      "definitions": "The degree-indexed coefficient is an integer and divisibility by five means that it is an integer multiple of five.",
+      "dependencies": "The target uses integer divisibility. The proposed separate proof uses generating_unique and hanna_conjecture from Trureturing.",
+      "hypotheses": "The conclusion follows under the zero constant coefficient, the unit linear coefficient, and the defining product equality.",
+      "nonvacuity": "The fixed upstream witness satisfies the hypotheses, and uniqueness identifies every series satisfying them with that witness.",
+      "quantifiers": "The source quantifies over every integer index above one. These are exactly the Lean natural-number indices above one.",
+      "scope_and_credit": "The sole conjecture in the OEIS COMMENTS field is credited to Paul D. Hanna. The later full formal proof is credited to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79e548f95a24ae0c416e20a17942864690e5507f5c57d4130d3978b834dd4f1e",
+  "repository": "lean4human/L4H-20261210-121525-430A-HannaA396795DivisibilityByFive",
+  "reviewer_operation": "site-review-Q6U3uFn6fFBao77NHE8w6UbCsEjVp5p5Ihh2Pz-PNNU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the integer series and its coefficients, the two normalizations, the defining product of the second and third compositional iterates, and divisibility by five at every index above one. These are the full contents of the sole conjecture and its defining data in OEIS A396795. Higher-iterate and reversion identities in the source are stated as formulas, and each cross-referenced conjecture belongs to its own OEIS entry.",
+  "source_digest": "3620c87c1fb16460467c6815791f1a84eb96a5fd4a7338cb9e9a976a12a9d619",
+  "target_id": "proposition"
+}
