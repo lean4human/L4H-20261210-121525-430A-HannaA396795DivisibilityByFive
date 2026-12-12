@@ -31,11 +31,11 @@
         "locator": "A396795, COMMENTS, sole sentence. “Conjecture: a(n) == 0 (mod 5) for n > 1.” The defining identity is in NAME and FORMULA (1). OFFSET is 1,2 and the first series in EXAMPLE begins with x.",
         "path": "README.md",
         "prior_credit": "The TrureTuring project proves the full conjecture in hanna_conjecture at the cited commit. Its generating_equation and generating_unique identify the sequence in the proof with the normalized integer series of OEIS A396795.",
-        "revision": "450a33da68480600c4534eb517c41648d068c557",
-        "sha256": "243aa0d5b2fece6b369212a5be55d0f3b1bc57623d1ab3b4507289ab9d2c9196"
+        "revision": "c01ef6600c1e3ef64744dccb113b0d7c11927a26",
+        "sha256": "3620c87c1fb16460467c6815791f1a84eb96a5fd4a7338cb9e9a976a12a9d619"
       },
       "state": "preparing",
-      "target_digest": "8f3758dac4d3fec78e21c4ae7883337a44bce0719d1643781fbecda64f399c25"
+      "target_digest": "a719da29f43c829ddf52544a789b99a0375fbf4c3619d8d2cc4c08f7a4087160"
     }
   }
 }
