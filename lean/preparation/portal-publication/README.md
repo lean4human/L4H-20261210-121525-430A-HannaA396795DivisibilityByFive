@@ -32,7 +32,7 @@ Location: A396795, COMMENTS, sole sentence. “Conjecture: a(n) == 0 (mod 5) for
 
 The TrureTuring project proves the full conjecture in hanna_conjecture at the cited commit. Its generating_equation and generating_unique identify the sequence in the proof with the normalized integer series of OEIS A396795.
 
-Previous manuscript commit: `b34def618f42a6ed2d5b6332ab639f9286ea2fcc`
+Previous manuscript commit: `450a33da68480600c4534eb517c41648d068c557`
 
 ## 中文题面
 
