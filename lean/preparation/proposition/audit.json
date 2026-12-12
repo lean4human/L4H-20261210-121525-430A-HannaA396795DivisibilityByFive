@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Formal power series admit a degree zero coefficient. The following zero premise implements the source sum starting at degree one.",
+      "clause": "integer-formal-series",
+      "conclusion": "The final conclusion is an integer divisibility claim about coefficients of this same series.",
+      "definitions": "The sequence entry of index n is represented by the coefficient of degree n of the candidate series, with integer coefficients throughout.",
+      "dependencies": "Mathlib formal power series provide the type and the coefficient projection, so the construction uses formal coefficients degree by degree.",
+      "hypotheses": "The explicit series type supplies the coefficient ring. The following premises select the normalized series satisfying the source equation.",
+      "nonvacuity": "The generating equation theorem supplies a specific integer power series in this domain and verifies all the premises of the target.",
+      "quantifiers": "The target ranges over all formal power series with integer coefficients and applies the later hypotheses to each candidate series.",
+      "scope_and_credit": "The series and coefficient notation come from Hanna’s OEIS entry, in FORMULA. The universal presentation is supported by the cited later uniqueness theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is governed by this premise, while degree one has its own normalization and the divisibility range begins at degree two.",
+      "clause": "zero-constant-coefficient",
+      "conclusion": "The zero constant coefficient is a normalization premise of the higher degree divisibility assertion.",
+      "definitions": "The value at zero of a formal series is its constant coefficient. The source writes its generating series as a sum starting at degree one.",
+      "dependencies": "The target uses the Mathlib constant coefficient map. The zero constant term also gives the formal substitution condition for composing the iterates.",
+      "hypotheses": "The first implication premise sets the constant coefficient to zero, as required by that sum and by formal substitution into the series.",
+      "nonvacuity": "The first conjunct of generating equation supplies the zero constant coefficient for the integral witness.",
+      "quantifiers": "The constant coefficient condition applies to each universally quantified series before the divisibility conclusion is asserted.",
+      "scope_and_credit": "The condition is implicit in Hanna’s FORMULA series expansion and is explicit in the frozen definitions and assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one is fixed at one and lies below the range beginning at degree two, which preserves the source’s strict bound.",
+      "clause": "unit-linear-coefficient",
+      "conclusion": "The higher degree divisibility conclusion uses the normalized series determined by this value together with the other premises.",
+      "definitions": "The Lean coefficient projection at degree one represents the first entry of the sequence.",
+      "dependencies": "The coefficient accessor and integer numeral implement the leading term condition directly. The cited uniqueness theorem uses the same condition.",
+      "hypotheses": "The example starts with the formal variable with coefficient one. The Lean premise fixes precisely that coefficient.",
+      "nonvacuity": "The generating equation theorem establishes that the degree one coefficient of its integral witness is one.",
+      "quantifiers": "Every candidate series in the target is subject to the same degree one coefficient condition.",
+      "scope_and_credit": "Hanna’s EXAMPLE gives the leading term and OFFSET identifies degree one as the first index in the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both factors start in degree one under the normalization, so the quadratic leading degree of their product agrees with the displayed right side.",
+      "clause": "defining-iterate-product",
+      "conclusion": "With both normalization conditions, the product equation selects the series for which Hanna conjectures divisibility by five of all higher coefficients.",
+      "definitions": "Self substitution gives the second composition iterate, and substituting the original series again gives the third. Ordinary multiplication combines these two factors.",
+      "dependencies": "Mathlib substitution represents formal composition. The pinned iterate definition starts with the formal variable and substitutes the input series once at each successor.",
+      "hypotheses": "The right side has a unit quadratic term and a cubic term with coefficient twenty-five. Equality is in the ring of formal power series over the integers.",
+      "nonvacuity": "The generating equation theorem exhibits a normalized integral series realizing precisely this product of the second and third composition iterates.",
+      "quantifiers": "The defining product equation is a premise on the universally quantified series, and the conclusion ranges over all subsequent coefficient indices above one.",
+      "scope_and_credit": "The identity is Hanna’s FORMULA first equation, with iteration specified in NAME. The TrureTuring witness and uniqueness theorem use the same identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two is the first degree included. The zero and one coefficients are supplied by the normalization premises.",
+      "clause": "higher-coefficient-divisibility",
+      "conclusion": "The target asserts positive divisibility by five for all those coefficients, which is the direction of Hanna’s original conjecture.",
+      "definitions": "The Lean divisibility relation in the integers says the coefficient at the given degree is an integer multiple of five, equivalent to zero residue modulo five.",
+      "dependencies": "The pinned generating unique theorem identifies any candidate with the witness. The pinned Hanna conjecture theorem supplies divisibility of its degree-indexed coefficients.",
+      "hypotheses": "The bound on the degree follows the three premises on the series and applies separately to each coefficient being considered.",
+      "nonvacuity": "The normalized witness from generating equation exists and degree two satisfies the strict bound. The conclusion covers every larger degree as well.",
+      "quantifiers": "For each normalized solution the conclusion covers every natural number strictly above one, exactly the integer indices in the source’s stated range.",
+      "scope_and_credit": "Paul D. Hanna is the proposer of the conjecture in COMMENTS. Trureturing receives credit for the later formal proof that covers the full index range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ebb4a3c67614e45f8d6aeb4cc94e942e2e4580b4924c85c7c9101cc12d6ac094",
+  "repository": "lean4human/L4H-20261210-121525-430A-HannaA396795DivisibilityByFive",
+  "reviewer_operation": "site-review-spEu5z6B4ddafCdbtjYNKwzy9cfbLVvA_Gzy2NuhTuI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the defining series from FORMULA and the product in its first equation, with the iterate convention from NAME and the leading term from EXAMPLE. The statement covers the sole COMMENTS conjecture by asserting integer divisibility for every degree strictly greater than one. The remaining displayed identities concern reversion and higher iterates. The two OEIS entries linked in CROSSREFS pose separate conjectures for different defining products. The cited TrureTuring existence and uniqueness statements justify the universal presentation of Hanna’s named sequence.",
+  "source_digest": "243aa0d5b2fece6b369212a5be55d0f3b1bc57623d1ab3b4507289ab9d2c9196",
+  "target_id": "proposition"
+}

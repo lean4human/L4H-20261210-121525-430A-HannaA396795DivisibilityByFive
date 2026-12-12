@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a formal power series with integer coefficients",
+      "id": "integer-formal-series",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has $A(0)=0$ and $a(1)=1$.",
+      "id": "zero-constant-coefficient",
+      "lean_fragment": "PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be a formal power series with integer coefficients and $a(1)=1$.",
+      "id": "unit-linear-coefficient",
+      "lean_fragment": "PowerSeries.coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(A(x))\\,A(A(A(x)))=x^2+25x^3.$$",
+      "id": "defining-iterate-product",
+      "lean_fragment": "A.subst A * (A.subst A).subst A =\n      PowerSeries.X ^ 2 + (25 : PowerSeries ℤ) * PowerSeries.X ^ 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that $5\\mid a(n)$ for every integer $n>1$.",
+      "id": "higher-coefficient-divisibility",
+      "lean_fragment": "∀ n : ℕ, 1 < n → (5 : ℤ) ∣ PowerSeries.coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-450a33da68480600c4534eb517c41648d068c557",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses Hanna’s divisibility question for every normalized integral formal power series satisfying the defining product of its second and third composition iterates.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS entry A396795 in 2026. Trureturing supplied the later formal proof, including existence and uniqueness of the series used in its divisibility theorem.",
+      "motivation": "The conjecture determines the coefficientwise reduction of Hanna’s normalized generating series modulo five. The reduction consists of the degree one term alone.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a formal power series with integer coefficients and $a(1)=1$. Suppose that\n\n$$A(A(x))\\,A(A(A(x)))=x^2+25x^3.$$\n\nPaul D. Hanna conjectured that $5\\mid a(n)$ for every integer $n>1$.",
+      "title": "Hanna’s divisibility-by-5 conjecture for OEIS A396795"
+    },
+    "zh": {
+      "contribution": "Lean 将原问题表述为整系数形式幂级数的性质。凡满足给定归一化条件以及二次和三次复合迭代乘积等式的级数，其一次以上的每个系数都应被五整除。",
+      "credit": "Paul D. Hanna 于二〇二六年在 OEIS 条目 A396795 提出猜想。Trureturing 随后给出形式化证明，并证明所用归一化级数的存在性和唯一性。",
+      "motivation": "这个猜想确定了 Hanna 所定义的归一化生成级数逐系数对五取模的结果。约化后的级数只有一次项。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是整数系数形式幂级数，且 $a(1)=1$。假设\n\n$$A(A(x))\\,A(A(A(x)))=x^2+25x^3.$$\n\nPaul D. Hanna 猜想，对每个整数 $n>1$，都有 $5\\mid a(n)$。",
+      "title": "Hanna 的 OEIS A396795 系数被 5 整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121525-430A-HannaA396795DivisibilityByFive",
+  "review_scope": {
+    "boundary_cases": "Degree zero is fixed by the series expansion and degree one is fixed by its leading term. The divisibility assertion begins at degree two and covers every degree thereafter.",
+    "correspondence": {
+      "conclusion": "Every coefficient of degree strictly greater than one is divisible by five in the integers. The Lean implication has the positive direction of Hanna’s conjecture.",
+      "correspondence": "The universal series formulation identifies the named sequence because the cited uniqueness theorem covers every integral series with these two normalizations and the exact defining identity.",
+      "definitions": "The FORMULA field writes the generating series as the sum of degree-indexed sequence entries beginning at degree one. The NAME field interprets the superscripts on the two factors as composition iterates.",
+      "hypotheses": "The series has integer coefficients, zero constant coefficient and degree one coefficient equal to one. Its second and third composition iterates multiply to the sum of the square and twenty-five times the cube of the formal variable.",
+      "reviewer": "site-review-spEu5z6B4ddafCdbtjYNKwzy9cfbLVvA_Gzy2NuhTuI",
+      "scope": "The target covers the sole conjecture in the entry. The additional displayed identities describe reversion and further iterates. The two explicitly cross-referenced entries state independent conjectures for their own defining products.",
+      "source_statement": "The sole conjecture in the COMMENTS field of OEIS entry A396795 asserts divisibility by five for all indices above one of the sequence defined by the entry."
+    },
+    "dependencies": "The OEIS entry defines the series through formal composition and ordinary multiplication. The Lean target uses Mathlib formal power series. The cited TrureTuring existence, uniqueness and divisibility declarations supply the later proof evidence.",
+    "domains": "The generating series is a formal power series over the integers. Coefficient degrees are natural numbers, so the integer indices strictly above one in the text have the same range.",
+    "nonvacuity": "The cited generating equation theorem supplies an integral series with both normalization hypotheses and the required iterate product. The equality therefore describes an attained input to the implication.",
+    "preparer": "site-publication-450a33da68480600c4534eb517c41648d068c557",
+    "reviewer": "site-review-spEu5z6B4ddafCdbtjYNKwzy9cfbLVvA_Gzy2NuhTuI",
+    "source_sha256": "243aa0d5b2fece6b369212a5be55d0f3b1bc57623d1ab3b4507289ab9d2c9196",
+    "target_digest": "8f3758dac4d3fec78e21c4ae7883337a44bce0719d1643781fbecda64f399c25"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A396795, COMMENTS, sole sentence. “Conjecture: a(n) == 0 (mod 5) for n > 1.” The defining identity is in NAME and FORMULA (1). OFFSET is 1,2 and the first series in EXAMPLE begins with x.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring project proves the full conjecture in hanna_conjecture at the cited commit. Its generating_equation and generating_unique identify the sequence in the proof with the normalized integer series of OEIS A396795.",
+    "revision": "450a33da68480600c4534eb517c41648d068c557",
+    "sha256": "243aa0d5b2fece6b369212a5be55d0f3b1bc57623d1ab3b4507289ab9d2c9196"
+  },
+  "source_digest": "243aa0d5b2fece6b369212a5be55d0f3b1bc57623d1ab3b4507289ab9d2c9196",
+  "sources": {
+    "README.md": {
+      "sha256": "243aa0d5b2fece6b369212a5be55d0f3b1bc57623d1ab3b4507289ab9d2c9196"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- Paul D. Hanna's coefficient divisibility conjecture for OEIS A396795. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    A.subst A * (A.subst A).subst A =\n      PowerSeries.X ^ 2 + (25 : PowerSeries ℤ) * PowerSeries.X ^ 3 →\n    ∀ n : ℕ, 1 < n → (5 : ℤ) ∣ PowerSeries.coeff n A\n",
+    "state": "preparing",
+    "target_digest": "8f3758dac4d3fec78e21c4ae7883337a44bce0719d1643781fbecda64f399c25"
+  },
+  "target_id": "proposition"
+}
