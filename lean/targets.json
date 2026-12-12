@@ -24,6 +24,30 @@
           "value": "该猜想确定了生成函数的逐系数模 $5$ 约化。其在 $(\\mathbb Z/5\\mathbb Z)[[x]]$ 中的约化恰为 $x$。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient and the linear coefficient are set by normalization. The conclusion starts at degree two.",
+        "correspondence": {
+          "conclusion": "Every degree greater than one has a coefficient divisible by five.",
+          "correspondence": "Lean binds an integer formal power series, formalizes the two normalizations and the iterate-product identity as premises, then binds every natural-number index greater than one for the integer divisibility conclusion.",
+          "definitions": "The first formula defines the series by the ordinary product of its second and third self-compositions. The coefficient at an index is the coefficient of the monomial of that degree.",
+          "hypotheses": "The integer formal power series has zero constant coefficient and degree-one coefficient one, as recorded by the sum and the example. The stated product equals the square of the indeterminate plus twenty-five times its cube.",
+          "reviewer": "site-review-Q6U3uFn6fFBao77NHE8w6UbCsEjVp5p5Ihh2Pz-PNNU",
+          "scope": "The target covers the complete A396795 conjecture. The cross-referenced A396793 and A396794 entries give their own separate conjectures and their own defining products.",
+          "source_statement": "The sole conjecture in the comments of OEIS A396795 asserts divisibility by five at every index greater than one."
+        },
+        "dependencies": "The target uses Mathlib’s formal power series substitution module. The separate proof citation uses the pinned Trureturing existence, uniqueness and divisibility declarations to justify applicability.",
+        "domains": "The coefficient ring is the integers. Degrees and coefficient indices are natural numbers, which cover all the source indices greater than one.",
+        "evidence": {
+          "audit_sha256": "28e62196aa05243acf822a19bdf1f50a2c8377cbecee1f8984aa66e8a2e7ded1",
+          "owner_pull_request": 3,
+          "proposal_sha256": "79e548f95a24ae0c416e20a17942864690e5507f5c57d4130d3978b834dd4f1e"
+        },
+        "nonvacuity": "The fixed Trureturing generating_equation declaration supplies a witness to all three premises. The generating_unique declaration identifies every normalized series satisfying the identity with that witness.",
+        "preparer": "site-publication-c01ef6600c1e3ef64744dccb113b0d7c11927a26",
+        "reviewer": "site-review-Q6U3uFn6fFBao77NHE8w6UbCsEjVp5p5Ihh2Pz-PNNU",
+        "source_sha256": "3620c87c1fb16460467c6815791f1a84eb96a5fd4a7338cb9e9a976a12a9d619",
+        "target_digest": "a719da29f43c829ddf52544a789b99a0375fbf4c3619d8d2cc4c08f7a4087160"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "c01ef6600c1e3ef64744dccb113b0d7c11927a26",
         "sha256": "3620c87c1fb16460467c6815791f1a84eb96a5fd4a7338cb9e9a976a12a9d619"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a719da29f43c829ddf52544a789b99a0375fbf4c3619d8d2cc4c08f7a4087160"
     }
   }
